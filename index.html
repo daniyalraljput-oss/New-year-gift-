@@ -433,8 +433,8 @@
                 </div>
 
                 <!-- Audio Player Controls -->
-                <!-- Place your audio file named 'azan.mp3' in the same folder as this index.html file, or replace src="./azan.mp3" with your hosted audio URL -->
-                <audio id="azanAudio" preload="metadata" src="./azan.mp3"></audio>
+                <!-- Place your audio file named 'lv_0_20261231115339.mp3' in the same folder as this index.html file, or replace src="./lv_0_20261231115339.mp3" with your hosted audio URL -->
+                <audio id="azanAudio" preload="metadata" src="./lv_0_20261231115339.mp3"></audio>
 
                 <div class="max-w-md mx-auto mb-10 text-center">
                     <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
@@ -981,7 +981,7 @@
                     return;
                 }
 
-                // Attempt to play ./azan.mp3; if missing in preview, gracefully run a 18s Dawn Mode preview
+                // Attempt to play ./lv_0_20261231115339.mp3; if missing in preview, gracefully run a 18s Dawn Mode preview
                 const playPromise = azanAudio.play();
                 if (playPromise !== undefined) {
                     playPromise
