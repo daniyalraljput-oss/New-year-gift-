@@ -1,0 +1,1076 @@
+```html
+<!DOCTYPE html>
+<html lang="ja" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>あけましておめでとう | Happy New Year</title>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Google Fonts: Noto Sans JP, Shippori Mincho, Playfair Display, Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Inter:wght@300;400;500;600&family=Noto+Sans+JP:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,500;0,700;1,400&family=Shippori+Mincho:wght@500;600;700&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Noto Sans JP"', 'Inter', 'sans-serif'],
+                        serif: ['"Shippori Mincho"', '"Playfair Display"', 'serif'],
+                        arabic: ['Amiri', 'serif'],
+                    },
+                    colors: {
+                        gold: {
+                            100: '#fcf6e3',
+                            200: '#f7e6b5',
+                            300: '#f3d98b',
+                            400: '#e8c15d',
+                            500: '#d4a238',
+                        },
+                        sakura: {
+                            100: '#ffe4ec',
+                            200: '#ffc8da',
+                            300: '#ffa4c2',
+                            400: '#f47ca3',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        /* =========================================================
+         * DYNAMIC THEME LAYERS: MIDNIGHT <-> PEACEFUL DAWN
+         * ========================================================= */
+        :root {
+            --card-bg: rgba(15, 28, 63, 0.48);
+            --card-border: rgba(243, 217, 139, 0.22);
+            --card-shadow: 0 18px 45px -12px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+            --text-primary: #f8fafc;
+            --text-secondary: rgba(226, 232, 240, 0.88);
+            --accent-color: #f3d98b;
+            --accent-soft: rgba(243, 217, 139, 0.16);
+        }
+
+        body.dawn-mode {
+            --card-bg: rgba(255, 244, 238, 0.52);
+            --card-border: rgba(180, 118, 128, 0.28);
+            --card-shadow: 0 18px 45px -12px rgba(84, 52, 76, 0.2), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+            --text-primary: #2d1f30;
+            --text-secondary: rgba(58, 38, 56, 0.86);
+            --accent-color: #9e4f63;
+            --accent-soft: rgba(232, 162, 174, 0.26);
+        }
+
+        body {
+            margin: 0;
+            color: var(--text-primary);
+            overflow-x: hidden;
+            transition: color 1.2s ease;
+        }
+
+        /* Cross-fading background layers for ultra-smooth 1.8s Dawn transition */
+        .bg-layer {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            pointer-events: none;
+            transition: opacity 1.8s ease;
+        }
+
+        .bg-midnight {
+            background:
+                radial-gradient(circle at 20% 15%, rgba(243, 217, 139, 0.09) 0%, transparent 40%),
+                radial-gradient(circle at 80% 20%, rgba(72, 108, 196, 0.14) 0%, transparent 45%),
+                radial-gradient(circle at 50% 0%, #132656 0%, #09132b 52%, #040814 100%);
+            opacity: 1;
+        }
+
+        .bg-dawn {
+            background:
+                radial-gradient(circle at 50% 100%, rgba(255, 224, 158, 0.85) 0%, rgba(249, 189, 165, 0.65) 28%, transparent 62%),
+                linear-gradient(180deg, #4b4f7a 0%, #7d678b 34%, #cf959d 64%, #f4c6a8 86%, #fce5bc 100%);
+            opacity: 0;
+        }
+
+        body.dawn-mode .bg-midnight {
+            opacity: 0;
+        }
+
+        body.dawn-mode .bg-dawn {
+            opacity: 1;
+        }
+
+        /* Subtle twinkling stars (fade out gently in Dawn mode) */
+        .stars-layer {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            pointer-events: none;
+            transition: opacity 1.8s ease;
+            opacity: 0.75;
+            background-image:
+                radial-gradient(1.5px 1.5px at 12% 18%, #fcf6e3 60%, transparent 100%),
+                radial-gradient(1px 1px at 26% 42%, #ffffff 60%, transparent 100%),
+                radial-gradient(2px 2px at 41% 12%, #f3d98b 60%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 58% 30%, #ffffff 60%, transparent 100%),
+                radial-gradient(1px 1px at 74% 16%, #fcf6e3 60%, transparent 100%),
+                radial-gradient(2px 2px at 88% 28%, #f3d98b 60%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 19% 68%, #ffffff 60%, transparent 100%),
+                radial-gradient(1px 1px at 82% 62%, #fcf6e3 60%, transparent 100%),
+                radial-gradient(1.5px 1.5px at 66% 82%, #ffffff 60%, transparent 100%),
+                radial-gradient(1px 1px at 34% 88%, #f3d98b 60%, transparent 100%);
+        }
+
+        body.dawn-mode .stars-layer {
+            opacity: 0.12;
+        }
+
+        /* Frosted glass card adapting smoothly to Midnight / Dawn */
+        .glass-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            box-shadow: var(--card-shadow);
+            transition: background 1.4s ease, border-color 1.4s ease, box-shadow 1.4s ease;
+        }
+
+        .theme-text-secondary {
+            color: var(--text-secondary);
+            transition: color 1.2s ease;
+        }
+
+        .theme-accent-text {
+            color: var(--accent-color);
+            transition: color 1.2s ease;
+        }
+
+        /* Shimmering Gold Heading */
+        .text-gold-gradient {
+            background: linear-gradient(135deg, #fcf6e3 0%, #f3d98b 38%, #d4a238 72%, #f7e6b5 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-size: 200% auto;
+            animation: shimmer 6s linear infinite;
+            transition: filter 1.2s ease;
+        }
+
+        body.dawn-mode .text-gold-gradient {
+            background: linear-gradient(135deg, #6b3648 0%, #a55264 45%, #d6856c 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Blossom / Gold heading for "Inshallah one day" */
+        .text-blossom-gradient {
+            background: linear-gradient(135deg, #ffe4ec 0%, #f7e6b5 50%, #ffc8da 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        body.dawn-mode .text-blossom-gradient {
+            background: linear-gradient(135deg, #7c354c 0%, #b85d6c 55%, #cf7a5f 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        @keyframes shimmer {
+            to {
+                background-position: 200% center;
+            }
+        }
+
+        /* Scroll-reveal animations */
+        .reveal {
+            opacity: 0;
+            transform: translateY(26px);
+            transition: opacity 0.85s cubic-bezier(0.16, 1, 0.3, 1), transform 0.85s cubic-bezier(0.16, 1, 0.3, 1);
+            will-change: opacity, transform;
+        }
+
+        .reveal.is-visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Subtle waveform bar animation while Azan plays */
+        .waveform-bar {
+            width: 4px;
+            border-radius: 9999px;
+            background: currentColor;
+            height: 8px;
+            transition: height 0.2s ease;
+        }
+
+        .playing .waveform-bar {
+            animation: wave 1.1s ease-in-out infinite;
+        }
+        .playing .waveform-bar:nth-child(2) { animation-delay: 0.15s; }
+        .playing .waveform-bar:nth-child(3) { animation-delay: 0.3s; }
+        .playing .waveform-bar:nth-child(4) { animation-delay: 0.45s; }
+
+        @keyframes wave {
+            0%, 100% { height: 6px; }
+            50% { height: 22px; }
+        }
+
+        /* Floating lantern glow */
+        @keyframes lanternFloat {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-7px); }
+        }
+        .animate-lantern {
+            animation: lanternFloat 4.2s ease-in-out infinite;
+        }
+
+        /* Toast notification */
+        .toast {
+            opacity: 0;
+            transform: translate(-50%, 18px);
+            pointer-events: none;
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+        .toast.show {
+            opacity: 1;
+            transform: translate(-50%, 0);
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            .reveal {
+                opacity: 1 !important;
+                transform: none !important;
+                transition: none !important;
+            }
+            .text-gold-gradient,
+            .animate-lantern,
+            .playing .waveform-bar {
+                animation: none !important;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased font-sans selection:bg-gold-400/30">
+
+    <!-- Cross-fading Background Environments -->
+    <div class="bg-layer bg-midnight" aria-hidden="true"></div>
+    <div class="bg-layer bg-dawn" aria-hidden="true"></div>
+    <div class="stars-layer" aria-hidden="true"></div>
+
+    <!-- Dedicated Canvas: New Year Fireworks & Confetti -->
+    <canvas id="fireworksCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0"></canvas>
+
+    <!-- Dedicated Canvas: Falling Cherry Blossom (Sakura) Petals -->
+    <canvas id="sakuraCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-10"></canvas>
+
+    <!-- Floating Header: Battery-Saving Toggle (Left) & Language Toggle (Right) -->
+    <header class="fixed top-0 left-0 right-0 z-40 px-4 py-3.5 sm:px-6">
+        <div class="max-w-[960px] mx-auto flex items-center justify-between gap-2">
+            <!-- Battery-Saving Animation Toggle -->
+            <button id="toggleAnimBtn"
+                    type="button"
+                    aria-pressed="false"
+                    class="glass-card flex items-center gap-2 px-3.5 py-2 rounded-full text-xs sm:text-sm font-medium hover:scale-[1.02] active:scale-95 transition-transform cursor-pointer">
+                <svg id="pauseIcon" class="w-4 h-4 theme-accent-text shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 9v6m4-6v6m7-3a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <svg id="playIcon" class="w-4 h-4 theme-accent-text shrink-0 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14.752 11.168l-3.197-2.132A1 1 0 0010 9.87v4.263a1 1 0 001.555.832l3.197-2.132a1 1 0 000-1.664z"></path>
+                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                </svg>
+                <span id="toggleAnimLabel" data-i18n="pauseEffects">演出を一時停止</span>
+            </button>
+
+            <!-- Floating Prominent Language Toggle (JA default / EN) -->
+            <button id="langToggleBtn"
+                    type="button"
+                    aria-label="Switch language"
+                    class="glass-card flex items-center gap-1.5 px-4 py-2 rounded-full text-xs sm:text-sm font-semibold hover:scale-[1.03] active:scale-95 transition-transform cursor-pointer">
+                <span id="langBadgeJa" class="px-2 py-0.5 rounded-full bg-gold-400/25 theme-accent-text transition-colors">日本語</span>
+                <span class="opacity-40">/</span>
+                <span id="langBadgeEn" class="px-2 py-0.5 rounded-full opacity-60 transition-colors">English</span>
+            </button>
+        </div>
+    </header>
+
+    <!-- Main Centered Responsive Content Container -->
+    <main class="relative z-20 max-w-[960px] mx-auto px-4 sm:px-6 pb-24">
+
+        <!-- 1. HERO SECTION (Celebratory Opening) -->
+        <section class="min-h-screen flex flex-col items-center justify-center text-center pt-20 pb-12 relative">
+            <!-- Decorative glowing lanterns -->
+            <div class="animate-lantern text-4xl sm:text-5xl mb-5 select-none drop-shadow-[0_0_20px_rgba(243,217,139,0.55)]">🏮</div>
+
+            <div class="reveal is-visible inline-flex items-center gap-2 px-4 py-1.5 rounded-full glass-card text-xs sm:text-sm tracking-[0.16em] theme-accent-text mb-6">
+                <span>✨</span>
+                <span data-i18n="heroBadge">特別なあなたへの贈り物</span>
+                <span>✨</span>
+            </div>
+
+            <h1 data-i18n="heroTitle" class="reveal is-visible font-serif text-4xl sm:text-6xl md:text-7xl font-bold tracking-tight text-gold-gradient leading-tight mb-6">
+                あけましておめでとう
+            </h1>
+
+            <p data-i18n="heroSubtitle" class="reveal is-visible max-w-xl text-base sm:text-lg theme-text-secondary font-light leading-relaxed mb-10">
+                新しい年が始まるこの夜に、心からの感謝と祈りを込めて、あなただけの小さなページを作りました。
+            </p>
+
+            <!-- Hero Action Buttons -->
+            <div class="reveal is-visible flex flex-col sm:flex-row items-center gap-4 w-full sm:w-auto">
+                <button id="burstBtn"
+                        type="button"
+                        class="w-full sm:w-auto px-8 py-3.5 rounded-full bg-gradient-to-r from-gold-400 via-gold-300 to-gold-500 text-[#081026] font-semibold text-sm sm:text-base shadow-[0_0_25px_rgba(232,193,93,0.4)] hover:shadow-[0_0_35px_rgba(232,193,93,0.65)] active:scale-95 transition-all cursor-pointer flex items-center justify-center gap-2">
+                    <span data-i18n="launchFireworks">花火を打ち上げる</span>
+                    <span>🎆</span>
+                </button>
+
+                <a href="#notes"
+                   class="w-full sm:w-auto px-8 py-3.5 rounded-full glass-card font-medium text-sm sm:text-base hover:scale-[1.02] active:scale-95 transition-all flex items-center justify-center gap-2">
+                    <span data-i18n="readNotes">メッセージを読む</span>
+                    <svg class="w-4 h-4 theme-accent-text" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 14l-7 7m0 0l-7-7m7 7V3"></path>
+                    </svg>
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. HEARTFELT NOTES SECTION -->
+        <section id="notes" class="space-y-8 sm:space-y-10 py-10">
+            <!-- Card 1 -->
+            <article class="reveal glass-card rounded-3xl p-6 sm:p-10 md:p-12">
+                <div class="flex items-center gap-3 mb-5">
+                    <div class="w-10 h-10 rounded-2xl flex items-center justify-center text-xl" style="background: var(--accent-soft); border: 1px solid var(--card-border);">
+                        🌙
+                    </div>
+                    <h2 data-i18n="note1Title" class="font-serif text-xl sm:text-2xl md:text-3xl theme-accent-text font-semibold">
+                        いつも本当にありがとう
+                    </h2>
+                </div>
+                <p data-i18n="note1Body" class="theme-text-secondary text-base sm:text-lg leading-[1.9] font-light">
+                    あなたは本当に優しい人で、辛いときも私のたわいない話を最後まで聞きながら、いつも温かく寄り添ってくれました。みんなが離れていったときも、あなたはそばにいてくれたからこそ、私は何でも打ち明けることができたんです。あなたと話した後は、いつも心が軽くなって幸せな気持ちになれました。インターネットであなたのような人に出会えるなんて、思ってもいませんでした。
+                </p>
+            </article>
+
+            <!-- Card 2: You in My Head -->
+            <article class="reveal glass-card rounded-3xl p-6 sm:p-10 md:p-12">
+                <div class="flex items-center gap-3 mb-5">
+                    <div class="w-10 h-10 rounded-2xl flex items-center justify-center text-xl" style="background: var(--accent-soft); border: 1px solid var(--card-border);">
+                        💫
+                    </div>
+                    <h2 data-i18n="note2Title" class="font-serif text-xl sm:text-2xl md:text-3xl theme-accent-text font-semibold">
+                        私の中のあなた
+                    </h2>
+                </div>
+                <p data-i18n="note2Body" class="theme-text-secondary text-base sm:text-lg leading-[1.9] font-light">
+                    あなたは優しくて思いやりのある人です。障がいを抱えながらも、強さを持って世界と向き合い、変わらぬ優しさを持ち続けています。自分の苦しみも素直に分かち合いながら前へ進み続ける姿は、あなたがどれほど勇敢な人であるかを教えてくれます。
+                </p>
+            </article>
+
+            <!-- Card 3: My Prayers for You -->
+            <article class="reveal glass-card rounded-3xl p-6 sm:p-10 md:p-12">
+                <div class="flex items-center gap-3 mb-5">
+                    <div class="w-10 h-10 rounded-2xl flex items-center justify-center text-xl" style="background: var(--accent-soft); border: 1px solid var(--card-border);">
+                        🤲
+                    </div>
+                    <h2 data-i18n="note3Title" class="font-serif text-xl sm:text-2xl md:text-3xl theme-accent-text font-semibold">
+                        あなたへの祈り
+                    </h2>
+                </div>
+                <p data-i18n="note3Body" class="theme-text-secondary text-base sm:text-lg leading-[1.9] font-light">
+                    今年があなたにとって幸せと喜びに満ちた一年になりますように。そして、あなたにとって最高の成果が訪れる年になりますように。あなたの心が安らぎ、これまで以上に穏やかな一年を過ごせますように。探しているものが見つかり、充実した人生を歩めますように。いつか日本であなたと会えますように。アッラーがあなたのイスラムへの理解を助け、幸せで祝福してくださいますように。これからもずっと友達でいられますように！
+                </p>
+            </article>
+        </section>
+
+        <!-- 3. CHERRY BLOSSOM IMAGE SECTION ("Inshallah one day") -->
+        <section id="sakuraSection" class="py-14 sm:py-20 text-center">
+            <div class="reveal">
+                <p data-i18n="sakuraEyebrow" class="text-xs sm:text-sm tracking-[0.22em] uppercase text-sakura-200 mb-3 opacity-90">
+                    🌸 ひとつの約束、ひとつの祈り 🌸
+                </p>
+                <h2 data-i18n="sakuraHeading" class="font-serif text-3xl sm:text-5xl font-bold text-blossom-gradient mb-8 drop-shadow-sm">
+                    インシャーアッラー、いつか必ず
+                </h2>
+
+                <!-- Framed Anime Image Card with Graceful Fallback -->
+                <div class="glass-card rounded-3xl p-2.5 sm:p-4 max-w-2xl mx-auto shadow-[0_20px_55px_-12px_rgba(244,124,163,0.28)]">
+                    <div class="relative rounded-2xl overflow-hidden bg-gradient-to-br from-[#2a1e3d] via-[#5c3653] to-[#b86d7d] aspect-[16/10] flex items-center justify-center">
+                        <img src="1000494102.jpg"
+                             alt="Anime scene in Japan under falling cherry blossoms at dusk"
+                             class="w-full h-full object-cover"
+                             onerror="this.style.display='none'; document.getElementById('imgFallback').classList.remove('hidden');">
+                        
+                        <!-- Fallback UI if local image isn't found in preview -->
+                        <div id="imgFallback" class="hidden absolute inset-0 flex flex-col items-center justify-center p-6 text-center text-sakura-100">
+                            <span class="text-5xl mb-3">🌸</span>
+                            <p class="font-serif text-xl sm:text-2xl mb-1" data-i18n="sakuraHeading">インシャーアッラー、いつか必ず</p>
+                            <p class="text-xs sm:text-sm opacity-75">Place <code>1000494102.jpg</code> next to this HTML file</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. AZAN SECTION (Audio + Dawn Environment Transition + Written Translation) -->
+        <section id="azanSection" class="py-12 sm:py-16">
+            <div class="reveal glass-card rounded-3xl p-6 sm:p-10 md:p-12">
+                <div class="text-center max-w-2xl mx-auto mb-8">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full text-xs sm:text-sm tracking-[0.14em] theme-accent-text mb-4" style="background: var(--accent-soft); border: 1px solid var(--card-border);">
+                        <span>🌅</span>
+                        <span data-i18n="azanBadge">礼拝の呼びかけ</span>
+                    </div>
+                    <h2 data-i18n="azanTitle" class="font-serif text-2xl sm:text-4xl theme-accent-text font-bold mb-4">
+                        アザーン（Azan）
+                    </h2>
+                    <p data-i18n="azanIntro" class="theme-text-secondary text-sm sm:text-base leading-relaxed font-light">
+                        これはアザーンと呼ばれる礼拝の呼びかけで、私は毎日5回これを聞きます。声や節回しは違っても、言葉はいつも同じです。
+                    </p>
+                </div>
+
+                <!-- Audio Player Controls -->
+                <!-- Place your audio file named 'azan.mp3' in the same folder as this index.html file, or replace src="./azan.mp3" with your hosted audio URL -->
+                <audio id="azanAudio" preload="metadata" src="./azan.mp3"></audio>
+
+                <div class="max-w-md mx-auto mb-10 text-center">
+                    <div class="flex flex-col sm:flex-row items-center justify-center gap-3">
+                        <button id="azanPlayBtn"
+                                type="button"
+                                class="w-full sm:w-auto px-7 py-3.5 rounded-full bg-gradient-to-r from-gold-400 via-gold-300 to-gold-500 text-[#081026] font-semibold text-sm sm:text-base shadow-[0_0_22px_rgba(232,193,93,0.35)] hover:shadow-[0_0_30px_rgba(232,193,93,0.55)] active:scale-95 transition-all cursor-pointer flex items-center justify-center gap-3">
+                            <span id="azanBtnText" data-i18n="playAzan">アザーンを再生</span>
+                            <span id="waveform" class="flex items-center gap-1 h-5" aria-hidden="true">
+                                <span class="waveform-bar"></span>
+                                <span class="waveform-bar"></span>
+                                <span class="waveform-bar"></span>
+                                <span class="waveform-bar"></span>
+                            </span>
+                        </button>
+                    </div>
+
+                    <!-- Progress Bar -->
+                    <div class="mt-4 w-full h-1.5 rounded-full overflow-hidden" style="background: var(--accent-soft);">
+                        <div id="azanProgress" class="h-full w-0 rounded-full transition-all duration-300" style="background: var(--accent-color);"></div>
+                    </div>
+
+                    <!-- Status Indicator / Fallback Note -->
+                    <p id="azanStatus" class="mt-3 text-xs theme-text-secondary opacity-85" data-i18n="azanStatusIdle">
+                        再生すると、画面が穏やかな夜明け（ドーン）の景色に変わります
+                    </p>
+                </div>
+
+                <!-- Written Azan Lines (Arabic + Transliteration + Translation) -->
+                <div id="azanLines" class="space-y-4">
+                    <!-- Populated cleanly via JS so Japanese/English switch instantly -->
+                </div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="mt-16 text-center text-xs sm:text-sm theme-text-secondary opacity-80 font-light">
+            <p data-i18n="footerText">心からの感謝と祈りを込めて • 素晴らしい一年になりますように</p>
+        </footer>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="toast fixed bottom-6 left-1/2 z-50 px-5 py-2.5 rounded-full glass-card text-xs sm:text-sm font-medium flex items-center gap-2 whitespace-nowrap">
+        <span>✨</span>
+        <span id="toastText"></span>
+    </div>
+
+    <script>
+        (function () {
+            'use strict';
+
+            /* =========================================================
+             * 1. BILINGUAL CONTENT (JAPANESE DEFAULT & ENGLISH)
+             * ========================================================= */
+            const translations = {
+                ja: {
+                    pageTitle: 'あけましておめでとう | Happy New Year',
+                    pauseEffects: '演出を一時停止',
+                    playEffects: '演出を再開',
+                    heroBadge: '特別なあなたへの贈り物',
+                    heroTitle: 'あけましておめでとう',
+                    heroSubtitle: '新しい年が始まるこの夜に、心からの感謝と祈りを込めて、あなただけの小さなページを作りました。',
+                    launchFireworks: '花火を打ち上げる',
+                    readNotes: 'メッセージを読む',
+                    note1Title: 'いつも本当にありがとう',
+                    note1Body: 'あなたは本当に優しい人で、辛いときも私のたわいない話を最後まで聞きながら、いつも温かく寄り添ってくれました。みんなが離れていったときも、あなたはそばにいてくれたからこそ、私は何でも打ち明けることができたんです。あなたと話した後は、いつも心が軽くなって幸せな気持ちになれました。インターネットであなたのような人に出会えるなんて、思ってもいませんでした。',
+                    note2Title: '私の中のあなた',
+                    note2Body: 'あなたは優しくて思いやりのある人です。障がいを抱えながらも、強さを持って世界と向き合い、変わらぬ優しさを持ち続けています。自分の苦しみも素直に分かち合いながら前へ進み続ける姿は、あなたがどれほど勇敢な人であるかを教えてくれます。',
+                    note3Title: 'あなたへの祈り',
+                    note3Body: '今年があなたにとって幸せと喜びに満ちた一年になりますように。そして、あなたにとって最高の成果が訪れる年になりますように。あなたの心が安らぎ、これまで以上に穏やかな一年を過ごせますように。探しているものが見つかり、充実した人生を歩めますように。いつか日本であなたと会えますように。アッラーがあなたのイスラムへの理解を助け、幸せで祝福してくださいますように。これからもずっと友達でいられますように！',
+                    sakuraEyebrow: '🌸 ひとつの約束、ひとつの祈り 🌸',
+                    sakuraHeading: 'インシャーアッラー、いつか必ず',
+                    azanBadge: '礼拝の呼びかけ',
+                    azanTitle: 'アザーン（Azan）',
+                    azanIntro: 'これはアザーンと呼ばれる礼拝の呼びかけで、私は毎日5回これを聞きます。声や節回しは違っても、言葉はいつも同じです。',
+                    playAzan: 'アザーンを再生',
+                    pauseAzan: 'アザーンを停止',
+                    azanStatusIdle: '再生すると、画面が穏やかな夜明け（ドーン）の景色に変わります',
+                    azanStatusPlaying: '🌅 夜明けモード：穏やかなアザーンの時間',
+                    azanStatusPreview: '🌅 音声ファイル(azan.mp3)が未配置のため、夜明けモードのプレビューを表示中',
+                    toastFireworks: '素晴らしい新年になりますように！',
+                    footerText: '心からの感謝と祈りを込めて • 素晴らしい一年になりますように',
+                },
+                en: {
+                    pageTitle: 'Happy New Year | あけましておめでとう',
+                    pauseEffects: 'Pause Effects',
+                    playEffects: 'Play Effects',
+                    heroBadge: 'A Special Gift For You',
+                    heroTitle: 'Happy New Year',
+                    heroSubtitle: 'On this night as a brand new year begins, I made this quiet little space with heartfelt gratitude and prayers just for you.',
+                    launchFireworks: 'Launch Fireworks',
+                    readNotes: 'Read My Notes',
+                    note1Title: 'Thank You From the Heart',
+                    note1Body: "You've been such a kind person to me and helped me through difficult times—listening to all my silly talks and still remaining so kind. When everyone else left, you stayed, and that's why I kept sharing everything with you. After talking with you, I always felt relieved and happy. I never thought I would meet someone like you on the internet.",
+                    note2Title: 'You in My Head',
+                    note2Body: "You are a kind and thoughtful person. Even with your disabilities, you face the world with strength and continue to be kind. You also share your struggles openly and keep moving forward—that shows just how brave you truly are.",
+                    note3Title: 'My Prayers for You',
+                    note3Body: "May this year be filled with happiness and joy for you. May it bring you your greatest achievements. May your heart find relief, and may this year be more peaceful for you. May you find everything you've been looking for and live a fulfilling life. May you and I meet in Japan. May Allah help you understand Islam and bless you with happiness. I pray we stay friends forever!",
+                    sakuraEyebrow: '🌸 One Promise, One Prayer 🌸',
+                    sakuraHeading: 'Inshallah one day',
+                    azanBadge: 'Call to Prayer',
+                    azanTitle: 'The Azan',
+                    azanIntro: 'This is a call to prayer called the Azan, and I hear it five times a day. The voice and tone may be different, but the words are always the same.',
+                    playAzan: 'Play Azan',
+                    pauseAzan: 'Pause Azan',
+                    azanStatusIdle: 'Press play to gently shift the night into a peaceful dawn',
+                    azanStatusPlaying: '🌅 Dawn Mode: A peaceful moment with the Azan',
+                    azanStatusPreview: '🌅 Previewing Dawn Mode (place azan.mp3 next to this file to play audio)',
+                    toastFireworks: 'Wishing you a bright and joyful New Year!',
+                    footerText: 'Crafted with gratitude and prayers • May this year bring you peace',
+                }
+            };
+
+            const azanData = [
+                {
+                    arabic: 'اللهُ أَكْبَرُ',
+                    countJa: '(4回)',
+                    countEn: '(x4)',
+                    translit: 'Allahu Akbar (x4)',
+                    ja: 'アッラーは最も偉大なり (4回)',
+                    en: 'God is the Greatest (4 times)',
+                },
+                {
+                    arabic: 'أَشْهَدُ أَنْ لَا إِلٰهَ إِلَّا اللهُ',
+                    countJa: '(2回)',
+                    countEn: '(x2)',
+                    translit: 'Ashhadu an la ilaha illallah (x2)',
+                    ja: 'アッラーの他に神はいないことを証言します (2回)',
+                    en: 'I bear witness that there is no god but God (2 times)',
+                },
+                {
+                    arabic: 'أَشْهَدُ أَنَّ مُحَمَّدًا رَسُولُ اللهِ',
+                    countJa: '(2回)',
+                    countEn: '(x2)',
+                    translit: 'Ashhadu anna Muhammadar Rasulullah (x2)',
+                    ja: 'ムハンマドがアッラーの使徒であることを証言します (2回)',
+                    en: 'I bear witness that Muhammad is the Messenger of God (2 times)',
+                },
+                {
+                    arabic: 'حَيَّ عَلَى الصَّلَاةِ',
+                    countJa: '(2回)',
+                    countEn: '(x2)',
+                    translit: "Hayya 'alas-salah (x2)",
+                    ja: '礼拝に来なさい (2回)',
+                    en: 'Come to prayer (2 times)',
+                },
+                {
+                    arabic: 'حَيَّ عَلَى الْفَلَاحِ',
+                    countJa: '(2回)',
+                    countEn: '(x2)',
+                    translit: "Hayya 'alal-falah (x2)",
+                    ja: '成功（救い）に来なさい (2回)',
+                    en: 'Come to success (2 times)',
+                },
+                {
+                    arabic: 'اللهُ أَكْبَرُ',
+                    countJa: '(2回)',
+                    countEn: '(x2)',
+                    translit: 'Allahu Akbar (x2)',
+                    ja: 'アッラーは最も偉大なり (2回)',
+                    en: 'God is the Greatest (2 times)',
+                },
+                {
+                    arabic: 'لَا إِلٰهَ إِلَّا اللهُ',
+                    countJa: '',
+                    countEn: '',
+                    translit: 'La ilaha illallah',
+                    ja: 'アッラーの他に神はいない',
+                    en: 'There is no god but God',
+                }
+            ];
+
+            let currentLang = 'ja'; // Default language MUST be Japanese
+            let isPaused = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+            let isDawnMode = false;
+            let sakuraActive = false;
+            let isPreviewDawnTimer = null;
+
+            const azanLinesContainer = document.getElementById('azanLines');
+            function renderAzanLines() {
+                azanLinesContainer.innerHTML = azanData.map((line) => `
+                    <div class="rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-2 sm:gap-6" style="background: rgba(0, 0, 0, 0.14); border: 1px solid var(--card-border);">
+                        <div class="sm:text-right sm:order-2 shrink-0">
+                            <p class="font-arabic text-2xl sm:text-3xl leading-relaxed theme-accent-text" dir="rtl">
+                                ${line.arabic} <span class="text-sm font-sans opacity-75">${currentLang === 'ja' ? line.countJa : line.countEn}</span>
+                            </p>
+                        </div>
+                        <div class="sm:order-1">
+                            <p class="text-xs sm:text-sm tracking-wide opacity-75 mb-1">${line.translit}</p>
+                            <p class="text-sm sm:text-base font-medium leading-relaxed">${currentLang === 'ja' ? line.ja : line.en}</p>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            function applyLanguage(lang) {
+                currentLang = lang;
+                document.documentElement.lang = lang;
+                const dict = translations[lang];
+                document.title = dict.pageTitle;
+
+                document.querySelectorAll('[data-i18n]').forEach((el) => {
+                    const key = el.getAttribute('data-i18n');
+                    if (dict[key]) {
+                        el.textContent = dict[key];
+                    }
+                });
+
+                // Update dynamic button labels
+                document.getElementById('toggleAnimLabel').textContent = isPaused ? dict.playEffects : dict.pauseEffects;
+                document.getElementById('azanBtnText').textContent = isDawnMode ? dict.pauseAzan : dict.playAzan;
+
+                const statusEl = document.getElementById('azanStatus');
+                if (!isDawnMode) {
+                    statusEl.textContent = dict.azanStatusIdle;
+                } else if (isPreviewDawnTimer) {
+                    statusEl.textContent = dict.azanStatusPreview;
+                } else {
+                    statusEl.textContent = dict.azanStatusPlaying;
+                }
+
+                // Update language badge highlight
+                const badgeJa = document.getElementById('langBadgeJa');
+                const badgeEn = document.getElementById('langBadgeEn');
+                if (lang === 'ja') {
+                    badgeJa.classList.add('bg-gold-400/25', 'theme-accent-text');
+                    badgeJa.classList.remove('opacity-60');
+                    badgeEn.classList.remove('bg-gold-400/25', 'theme-accent-text');
+                    badgeEn.classList.add('opacity-60');
+                } else {
+                    badgeEn.classList.add('bg-gold-400/25', 'theme-accent-text');
+                    badgeEn.classList.remove('opacity-60');
+                    badgeJa.classList.remove('bg-gold-400/25', 'theme-accent-text');
+                    badgeJa.classList.add('opacity-60');
+                }
+
+                renderAzanLines();
+            }
+
+            document.getElementById('langToggleBtn').addEventListener('click', () => {
+                applyLanguage(currentLang === 'ja' ? 'en' : 'ja');
+            });
+
+            /* =========================================================
+             * 2. TOAST NOTIFICATION
+             * ========================================================= */
+            const toast = document.getElementById('toast');
+            const toastText = document.getElementById('toastText');
+            let toastTimer = null;
+            function showToast(msg) {
+                toastText.textContent = msg;
+                toast.classList.add('show');
+                clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => toast.classList.remove('show'), 3000);
+            }
+
+            /* =========================================================
+             * 3. FIREWORKS & CONFETTI CANVAS (MIDNIGHT MODE)
+             * ========================================================= */
+            const fwCanvas = document.getElementById('fireworksCanvas');
+            const fwCtx = fwCanvas.getContext('2d');
+            let width = 0, height = 0;
+            const fireworks = [];
+            const sparks = [];
+            const confetti = [];
+            const goldPalette = ['#fcf6e3', '#f3d98b', '#e8c15d', '#d4a238', '#ffffff'];
+
+            /* =========================================================
+             * 4. CHERRY BLOSSOM (SAKURA) PETALS CANVAS
+             * ========================================================= */
+            const skCanvas = document.getElementById('sakuraCanvas');
+            const skCtx = skCanvas.getContext('2d');
+            const petals = [];
+            const petalColors = ['#ffd1df', '#ffb7ce', '#ffe4ec', '#ffa4c2'];
+
+            function resizeCanvases() {
+                const dpr = Math.min(window.devicePixelRatio || 1, 2);
+                width = window.innerWidth;
+                height = window.innerHeight;
+                [fwCanvas, skCanvas].forEach((c) => {
+                    c.width = width * dpr;
+                    c.height = height * dpr;
+                });
+                fwCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+                skCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+            }
+
+            class Confetto {
+                constructor() { this.reset(true); }
+                reset(randomY = false) {
+                    this.x = Math.random() * width;
+                    this.y = randomY ? Math.random() * height : -12;
+                    this.size = Math.random() * 4 + 2;
+                    this.speedY = Math.random() * 0.65 + 0.3;
+                    this.angle = Math.random() * Math.PI * 2;
+                    this.spin = (Math.random() - 0.5) * 0.035;
+                    this.color = goldPalette[Math.floor(Math.random() * goldPalette.length)];
+                    this.opacity = Math.random() * 0.5 + 0.25;
+                }
+                update() {
+                    this.y += this.speedY;
+                    this.x += Math.sin(this.angle) * 0.3;
+                    this.angle += this.spin;
+                    if (this.y > height + 15) this.reset(false);
+                }
+                draw() {
+                    fwCtx.save();
+                    fwCtx.translate(this.x, this.y);
+                    fwCtx.rotate(this.angle);
+                    fwCtx.globalAlpha = this.opacity;
+                    fwCtx.fillStyle = this.color;
+                    fwCtx.fillRect(-this.size / 2, -this.size / 2, this.size, this.size * 0.6);
+                    fwCtx.restore();
+                }
+            }
+
+            class Spark {
+                constructor(x, y, color) {
+                    this.x = x;
+                    this.y = y;
+                    const angle = Math.random() * Math.PI * 2;
+                    const speed = Math.random() * 3.5 + 1.1;
+                    this.vx = Math.cos(angle) * speed;
+                    this.vy = Math.sin(angle) * speed;
+                    this.gravity = 0.05;
+                    this.friction = 0.975;
+                    this.alpha = 1;
+                    this.decay = Math.random() * 0.015 + 0.012;
+                    this.color = color;
+                    this.radius = Math.random() * 2 + 1;
+                }
+                update() {
+                    this.vx *= this.friction;
+                    this.vy *= this.friction;
+                    this.vy += this.gravity;
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    this.alpha -= this.decay;
+                }
+                draw() {
+                    if (this.alpha <= 0) return;
+                    fwCtx.save();
+                    fwCtx.globalAlpha = this.alpha;
+                    fwCtx.fillStyle = this.color;
+                    fwCtx.shadowBlur = 8;
+                    fwCtx.shadowColor = this.color;
+                    fwCtx.beginPath();
+                    fwCtx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                    fwCtx.fill();
+                    fwCtx.restore();
+                }
+            }
+
+            class Firework {
+                constructor(tx, ty) {
+                    this.x = Math.random() * width * 0.8 + width * 0.1;
+                    this.y = height;
+                    this.targetX = tx !== undefined ? tx : this.x + (Math.random() - 0.5) * 100;
+                    this.targetY = ty !== undefined ? ty : Math.random() * height * 0.38 + height * 0.1;
+                    const dx = this.targetX - this.x;
+                    const dy = this.targetY - this.y;
+                    const dist = Math.hypot(dx, dy);
+                    this.vx = (dx / dist) * 7.2;
+                    this.vy = (dy / dist) * 7.2;
+                    this.exploded = false;
+                    this.color = goldPalette[Math.floor(Math.random() * goldPalette.length)];
+                }
+                update() {
+                    this.x += this.vx;
+                    this.y += this.vy;
+                    if (this.y <= this.targetY || this.vy >= 0) {
+                        this.exploded = true;
+                        const count = width < 640 ? 26 : 40;
+                        for (let i = 0; i < count; i++) sparks.push(new Spark(this.x, this.y, this.color));
+                    }
+                }
+                draw() {
+                    fwCtx.save();
+                    fwCtx.fillStyle = '#fcf6e3';
+                    fwCtx.beginPath();
+                    fwCtx.arc(this.x, this.y, 2, 0, Math.PI * 2);
+                    fwCtx.fill();
+                    fwCtx.restore();
+                }
+            }
+
+            class SakuraPetal {
+                constructor() { this.reset(true); }
+                reset(randomY = false) {
+                    this.x = Math.random() * width;
+                    this.y = randomY ? Math.random() * height : -20;
+                    this.size = Math.random() * 6 + 6;
+                    this.speedY = Math.random() * 1.1 + 0.7;
+                    this.speedX = Math.random() * 0.8 - 0.2;
+                    this.angle = Math.random() * Math.PI * 2;
+                    this.spin = (Math.random() - 0.5) * 0.03;
+                    this.sway = Math.random() * Math.PI * 2;
+                    this.color = petalColors[Math.floor(Math.random() * petalColors.length)];
+                    this.opacity = Math.random() * 0.45 + 0.45;
+                }
+                update() {
+                    this.sway += 0.02;
+                    this.y += this.speedY;
+                    this.x += this.speedX + Math.sin(this.sway) * 0.6;
+                    this.angle += this.spin;
+                    if (this.y > height + 20 || this.x > width + 30 || this.x < -30) {
+                        this.reset(false);
+                    }
+                }
+                draw() {
+                    skCtx.save();
+                    skCtx.translate(this.x, this.y);
+                    skCtx.rotate(this.angle);
+                    skCtx.globalAlpha = this.opacity;
+                    skCtx.fillStyle = this.color;
+                    skCtx.beginPath();
+                    skCtx.moveTo(0, 0);
+                    skCtx.bezierCurveTo(-this.size, -this.size * 0.6, -this.size * 0.8, this.size, 0, this.size * 1.15);
+                    skCtx.bezierCurveTo(this.size * 0.8, this.size, this.size, -this.size * 0.6, 0, 0);
+                    skCtx.fill();
+                    skCtx.restore();
+                }
+            }
+
+            function initParticles() {
+                confetti.length = 0;
+                petals.length = 0;
+                const fwCount = width < 640 ? 28 : 48;
+                const skCount = width < 640 ? 24 : 38;
+                for (let i = 0; i < fwCount; i++) confetti.push(new Confetto());
+                for (let i = 0; i < skCount; i++) petals.push(new SakuraPetal());
+            }
+
+            function spawnBurst() {
+                const bursts = width < 640 ? 3 : 4;
+                for (let i = 0; i < bursts; i++) {
+                    fireworks.push(new Firework(
+                        Math.random() * width * 0.8 + width * 0.1,
+                        Math.random() * height * 0.4 + height * 0.08
+                    ));
+                }
+            }
+
+            let animId = null;
+            let lastLaunch = 0;
+            function animate(ts) {
+                if (isPaused) {
+                    fwCtx.clearRect(0, 0, width, height);
+                    skCtx.clearRect(0, 0, width, height);
+                    animId = null;
+                    return;
+                }
+
+                // Midnight Fireworks & Confetti (pause automatically in peaceful Dawn mode)
+                fwCtx.clearRect(0, 0, width, height);
+                if (!isDawnMode) {
+                    confetti.forEach((c) => { c.update(); c.draw(); });
+                    if (ts - lastLaunch > 2900 && fireworks.length < 3) {
+                        fireworks.push(new Firework());
+                        lastLaunch = ts;
+                    }
+                    for (let i = fireworks.length - 1; i >= 0; i--) {
+                        fireworks[i].update();
+                        fireworks[i].draw();
+                        if (fireworks[i].exploded) fireworks.splice(i, 1);
+                    }
+                    for (let i = sparks.length - 1; i >= 0; i--) {
+                        sparks[i].update();
+                        sparks[i].draw();
+                        if (sparks[i].alpha <= 0) sparks.splice(i, 1);
+                    }
+                }
+
+                // Falling Sakura Petals when Sakura section is reached
+                skCtx.clearRect(0, 0, width, height);
+                if (sakuraActive) {
+                    petals.forEach((p) => { p.update(); p.draw(); });
+                }
+
+                animId = requestAnimationFrame(animate);
+            }
+
+            /* =========================================================
+             * 5. SCROLL OBSERVERS (REVEAL & SAKURA TRIGGER)
+             * ========================================================= */
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('is-visible');
+                        revealObserver.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.14 });
+            document.querySelectorAll('.reveal').forEach((el) => revealObserver.observe(el));
+
+            // Trigger cherry blossoms when scrolling to the "Inshallah one day" section
+            const sakuraSection = document.getElementById('sakuraSection');
+            const sakuraObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        sakuraActive = true;
+                    }
+                });
+            }, { threshold: 0.25 });
+            sakuraObserver.observe(sakuraSection);
+
+            /* =========================================================
+             * 6. AZAN AUDIO & PEACEFUL DAWN TRANSITION
+             * ========================================================= */
+            const azanAudio = document.getElementById('azanAudio');
+            const azanPlayBtn = document.getElementById('azanPlayBtn');
+            const azanBtnText = document.getElementById('azanBtnText');
+            const azanProgress = document.getElementById('azanProgress');
+            const azanStatus = document.getElementById('azanStatus');
+            const waveform = document.getElementById('waveform');
+
+            function enterDawnMode(isPreview = false) {
+                isDawnMode = true;
+                document.body.classList.add('dawn-mode');
+                waveform.classList.add('playing');
+                azanBtnText.textContent = translations[currentLang].pauseAzan;
+                azanStatus.textContent = isPreview
+                    ? translations[currentLang].azanStatusPreview
+                    : translations[currentLang].azanStatusPlaying;
+            }
+
+            function exitDawnMode() {
+                isDawnMode = false;
+                document.body.classList.remove('dawn-mode');
+                waveform.classList.remove('playing');
+                azanProgress.style.width = '0%';
+                azanBtnText.textContent = translations[currentLang].playAzan;
+                azanStatus.textContent = translations[currentLang].azanStatusIdle;
+                if (isPreviewDawnTimer) {
+                    clearInterval(isPreviewDawnTimer);
+                    isPreviewDawnTimer = null;
+                }
+            }
+
+            azanPlayBtn.addEventListener('click', () => {
+                if (isDawnMode) {
+                    azanAudio.pause();
+                    azanAudio.currentTime = 0;
+                    exitDawnMode();
+                    return;
+                }
+
+                // Attempt to play ./azan.mp3; if missing in preview, gracefully run a 18s Dawn Mode preview
+                const playPromise = azanAudio.play();
+                if (playPromise !== undefined) {
+                    playPromise
+                        .then(() => {
+                            enterDawnMode(false);
+                        })
+                        .catch(() => {
+                            enterDawnMode(true);
+                            let elapsed = 0;
+                            const duration = 18;
+                            isPreviewDawnTimer = setInterval(() => {
+                                elapsed += 0.3;
+                                azanProgress.style.width = `${Math.min((elapsed / duration) * 100, 100)}%`;
+                                if (elapsed >= duration) {
+                                    exitDawnMode();
+                                }
+                            }, 300);
+                        });
+                }
+            });
+
+            azanAudio.addEventListener('timeupdate', () => {
+                if (azanAudio.duration) {
+                    azanProgress.style.width = `${(azanAudio.currentTime / azanAudio.duration) * 100}%`;
+                }
+            });
+
+            azanAudio.addEventListener('ended', () => {
+                exitDawnMode();
+            });
+
+            /* =========================================================
+             * 7. BATTERY-SAVING TOGGLE & FIREWORKS BUTTON
+             * ========================================================= */
+            const toggleAnimBtn = document.getElementById('toggleAnimBtn');
+            const toggleAnimLabel = document.getElementById('toggleAnimLabel');
+            const pauseIcon = document.getElementById('pauseIcon');
+            const playIcon = document.getElementById('playIcon');
+
+            function updateToggleUI() {
+                toggleAnimBtn.setAttribute('aria-pressed', String(isPaused));
+                toggleAnimLabel.textContent = isPaused
+                    ? translations[currentLang].playEffects
+                    : translations[currentLang].pauseEffects;
+                pauseIcon.classList.toggle('hidden', isPaused);
+                playIcon.classList.toggle('hidden', !isPaused);
+            }
+
+            toggleAnimBtn.addEventListener('click', () => {
+                isPaused = !isPaused;
+                updateToggleUI();
+                if (!isPaused && !animId) {
+                    animId = requestAnimationFrame(animate);
+                }
+            });
+
+            document.getElementById('burstBtn').addEventListener('click', () => {
+                if (isPaused) {
+                    isPaused = false;
+                    updateToggleUI();
+                    if (!animId) animId = requestAnimationFrame(animate);
+                }
+                if (isDawnMode) {
+                    azanAudio.pause();
+                    exitDawnMode();
+                }
+                spawnBurst();
+                showToast(translations[currentLang].toastFireworks);
+            });
+
+            /* =========================================================
+             * 8. INITIALIZATION
+             * ========================================================= */
+            window.addEventListener('resize', () => {
+                resizeCanvases();
+                initParticles();
+            });
+
+            window.onload = function () {
+                resizeCanvases();
+                initParticles();
+                applyLanguage('ja'); // Start in Japanese by default
+                updateToggleUI();
+                if (!isPaused) {
+                    animId = requestAnimationFrame(animate);
+                }
+            };
+        })();
+    </script>
+</body>
+</html>
+```
